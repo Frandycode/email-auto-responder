@@ -1,0 +1,8 @@
+{
+  "BUSINESS_HOURS": [9, 17],
+  "VACATION_MODE": false,
+  "AI_ENABLED": true,
+  "RECRUITER_MODE": true,
+  "CHECK_INTERVAL_MIN": 5,
+  "GMAIL_LABEL": "Auto-Replied"
+}

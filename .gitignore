@@ -116,3 +116,12 @@ coverage.xml
 # -----------------------------
 config.local.json
 settings.local.jsongoogle-cloud-sdk/
+google-cloud-sdk/
+google-cloud-cli-linux-x86_64.tar.gz
+venv/
+__pycache__/
+*.pyc
+.env
+gmail_api/token.json
+gmail_api/credentials.json
+auto_reply_log.json
