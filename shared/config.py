@@ -4,6 +4,16 @@ shared/config.py
 Central configuration for both email-responder tools.
 All secrets are loaded from environment variables — never hard-coded.
 """
+# ─────────────────────────────────────────────────────────────────────────────
+# Author   : Frandy Slueue
+# Title    : Software Engineering · Security · IT Operations
+# Portfolio: https://frandycode.dev
+# GitHub   : https://github.com/frandycode
+# Email    : frandyslueue@gmail.com
+# Location : Tulsa, OK & Dallas, TX (Central Time)
+# Project  : Smart Auto Email Responder
+# ─────────────────────────────────────────────────────────────────────────────
+
 
 import os
 import json

@@ -24,6 +24,16 @@ For Windows Task Scheduler:
   Trigger: every 5 min
   Action:  python C:\\path\\to\\imap_smtp\\responder.py --once
 """
+# ─────────────────────────────────────────────────────────────────────────────
+# Author   : Frandy Slueue
+# Title    : Software Engineering · Security · IT Operations
+# Portfolio: https://frandycode.dev
+# GitHub   : https://github.com/frandycode
+# Email    : frandyslueue@gmail.com
+# Location : Tulsa, OK & Dallas, TX (Central Time)
+# Project  : Smart Auto Email Responder
+# ─────────────────────────────────────────────────────────────────────────────
+
 
 from __future__ import annotations
 

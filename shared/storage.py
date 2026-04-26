@@ -9,6 +9,16 @@ Hybrid storage layer.
 The Gmail-label write happens asynchronously in a background thread
 so it never blocks the main reply flow.
 """
+# ─────────────────────────────────────────────────────────────────────────────
+# Author   : Frandy Slueue
+# Title    : Software Engineering · Security · IT Operations
+# Portfolio: https://frandycode.dev
+# GitHub   : https://github.com/frandycode
+# Email    : frandyslueue@gmail.com
+# Location : Tulsa, OK & Dallas, TX (Central Time)
+# Project  : Smart Auto Email Responder
+# ─────────────────────────────────────────────────────────────────────────────
+
 
 from __future__ import annotations
 
@@ -157,7 +167,7 @@ class GmailLabelStorage:
         """Gmail API: add label by label name (creates label if missing)."""
         svc       = self.gmail_service
         label_id  = self._get_or_create_label_id(svc)
-        svc.users().messages().modify( # type: ignore
+        svc.users().messages().modify(
             userId="me",
             id=gmail_msg_id,
             body={"addLabelIds": [label_id]},

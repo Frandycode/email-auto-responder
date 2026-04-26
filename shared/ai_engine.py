@@ -9,6 +9,16 @@ When AI_ENABLED = False → professional static HTML template returned
 Both paths return the same (plain_text, html_body) tuple so callers
 never need to branch on the toggle.
 """
+# ─────────────────────────────────────────────────────────────────────────────
+# Author   : Frandy Slueue
+# Title    : Software Engineering · Security · IT Operations
+# Portfolio: https://frandycode.dev
+# GitHub   : https://github.com/frandycode
+# Email    : frandyslueue@gmail.com
+# Location : Tulsa, OK & Dallas, TX (Central Time)
+# Project  : Smart Auto Email Responder
+# ─────────────────────────────────────────────────────────────────────────────
+
 
 from __future__ import annotations
 
@@ -36,8 +46,8 @@ to you as soon as possible — typically within 1–2 business days.
 
 Best regards,
 Frandy Slueue
-Full-Stack Software Engineer
-Portfolio: https://frandy.dev
+Software Engineer · Security · IT Operations
+Portfolio: https://frandycode.dev
 """
 
 _STATIC_HTML = """\
@@ -111,7 +121,7 @@ _STATIC_HTML = """\
   <div class="wrapper">
     <div class="header">
       <h1>Thanks for reaching out! 👋</h1>
-      <p>Auto-reply from Frandy Slueue · Full-Stack Engineer</p>
+      <p>Auto-reply from Frandy Slueue · Software Engineer</p>
     </div>
     <div class="body">
       <p>Hi,</p>
@@ -126,10 +136,10 @@ _STATIC_HTML = """\
       <div class="divider"></div>
       <div class="sig">
         <strong>Frandy Slueue</strong><br/>
-        Full-Stack Software Engineer<br/>
-        Atlas School of Tulsa · Tulsa, OK<br/>
-        🌐 <a href="https://frandy.dev">frandy.dev</a> &nbsp;|&nbsp;
-        💼 <a href="https://github.com/frandy-slueue">GitHub</a>
+        Software Engineer · Security · IT Operations<br/>
+        Atlas School of Tulsa · Tulsa, OK & Dallas, TX<br/>
+        🌐 <a href="https://frandycode.dev">frandycode.dev</a> &nbsp;|&nbsp;
+        💼 <a href="https://github.com/frandycode">GitHub</a>
       </div>
     </div>
     <div class="footer">
@@ -212,7 +222,7 @@ class AIEngine:
             "recruiter": (
                 "The sender is a recruiter or hiring manager. "
                 "Express genuine interest in learning more about the role, "
-                "mention your full-stack engineering background, "
+                "mention your software engineering background, "
                 "and confirm your availability for a call."
             ),
             "linkedin": (
@@ -232,8 +242,8 @@ class AIEngine:
 
         return textwrap.dedent(f"""
             You are writing a professional auto-reply email on behalf of
-            Frandy Slueue, a Full-Stack Software Engineer based in Tulsa, OK.
-            Portfolio: https://frandy.dev  |  GitHub: frandy-slueue
+            Frandy Slueue, a Software Engineer · Security · IT Operations based in Tulsa, OK & Dallas, TX.
+            Portfolio: https://frandycode.dev  |  GitHub: frandycode
 
             ─── Incoming Email ───────────────────────────────────────────────
             From    : {sender_name}
@@ -324,7 +334,7 @@ class AIEngine:
   <div class="wrapper">
     <div class="header">
       <h1>👋 Thanks for reaching out!</h1>
-      <p>Auto-reply · Frandy Slueue — Full-Stack Engineer</p>
+      <p>Auto-reply · Frandy Slueue — Software Engineer</p>
     </div>
     <div class="body">
 {body_html}

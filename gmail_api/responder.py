@@ -20,6 +20,16 @@ Quick start:
 
 Docs: https://developers.google.com/gmail/api/guides/push
 """
+# ─────────────────────────────────────────────────────────────────────────────
+# Author   : Frandy Slueue
+# Title    : Software Engineering · Security · IT Operations
+# Portfolio: https://frandycode.dev
+# GitHub   : https://github.com/frandycode
+# Email    : frandyslueue@gmail.com
+# Location : Tulsa, OK & Dallas, TX (Central Time)
+# Project  : Smart Auto Email Responder
+# ─────────────────────────────────────────────────────────────────────────────
+
 
 from __future__ import annotations
 
@@ -325,22 +335,22 @@ def process_message(
     )
 
     # ── Dry run — print preview and stop ─────────────────────────────────────
-    # if dry_run:
-    #     print()
-    #     print("─" * 68)
-    #     print("  🧪  DRY RUN — no email sent, nothing stored")
-    #     print("─" * 68)
-    #     print(f"  To      : {sender}")
-    #     print(f"  Subject : Re: {subject}")
-    #     print(f"  Category: {result.category}  |  Score: {result.score}")
-    #     print(f"  AI used : {ai.enabled}")
-    #     print()
-    #     print("  ── Reply preview (plain text) ──────────────────────────────")
-    #     for line in plain_text.splitlines():
-    #         print(f"  {line}")
-    #     print("─" * 68)
-    #     print()
-    #     return
+    if dry_run:
+        print()
+        print("─" * 68)
+        print("  🧪  DRY RUN — no email sent, nothing stored")
+        print("─" * 68)
+        print(f"  To      : {sender}")
+        print(f"  Subject : Re: {subject}")
+        print(f"  Category: {result.category}  |  Score: {result.score}")
+        print(f"  AI used : {ai.enabled}")
+        print()
+        print("  ── Reply preview (plain text) ──────────────────────────────")
+        for line in plain_text.splitlines():
+            print(f"  {line}")
+        print("─" * 68)
+        print()
+        return
 
     # ── Send reply ────────────────────────────────────────────────────────────
     try:
