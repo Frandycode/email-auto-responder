@@ -1,0 +1,118 @@
+# -----------------------------
+# 🧠 Python bytecode / cache
+# -----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# -----------------------------
+# 🧪 Virtual environments
+# -----------------------------
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# -----------------------------
+# 🔐 Environment variables / secrets
+# -----------------------------
+.env.*
+*.env
+*.env.local
+.envrc
+
+# -----------------------------
+# 📦 Distribution / packaging
+# -----------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# -----------------------------
+# 🧾 Logs & databases
+# -----------------------------
+*.log
+*.sqlite3
+*.db
+
+# -----------------------------
+# 🧰 Testing / coverage
+# -----------------------------
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+.cache/
+
+# -----------------------------
+# 🧑‍💻 IDE / Editor files
+# -----------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# -----------------------------
+# 🧠 Type checkers / linters
+# -----------------------------
+.mypy_cache/
+.pyre/
+.pytype/
+
+# -----------------------------
+# 📊 Jupyter notebooks
+# -----------------------------
+.ipynb_checkpoints/
+
+# -----------------------------
+# 🖥️ OS files
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# 🔧 Temporary files
+# -----------------------------
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# -----------------------------
+# 🔑 API keys / credentials
+# -----------------------------
+secrets.json
+credentials.json
+token.json
+
+# -----------------------------
+# 📧 Email automation project specific
+# -----------------------------
+auto_reply_log.json
+*.eml
+
+# -----------------------------
+# 🐳 Docker (optional)
+# -----------------------------
+docker-compose.override.yml
+
+# -----------------------------
+# ⚙️ Build systems / CI
+# -----------------------------
+coverage.xml
+*.cover
+*.py,cover
+
+# -----------------------------
+# 📁 Local configs
+# -----------------------------
+config.local.json
+settings.local.jsongoogle-cloud-sdk/
