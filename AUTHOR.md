@@ -36,7 +36,7 @@ PostgreSQL · SQLAlchemy · Alembic · Redis · Supabase
 Docker · Docker Compose · Git · WSL2 · Linux · Nginx · JWT Auth
 
 ### APIs & Integrations
-Gmail API · Google OAuth2 · Cloud Pub/Sub · DeepSeek AI · Anthropic Claude · Resend
+Gmail API · Google OAuth2 · Cloud Pub/Sub · DeepSeek AI · Anthropic Claude · Resend · DigitalOcean
 
 ---
 

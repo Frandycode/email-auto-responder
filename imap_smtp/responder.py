@@ -105,13 +105,38 @@ def fetch_unseen_ids(conn: imaplib.IMAP4_SSL) -> list[bytes]:
     return data[0].split()
 
 
-def fetch_message(conn: imaplib.IMAP4_SSL, uid: bytes) -> Optional[email_lib.message.Message]:
-    """Fetch and parse a full RFC 2822 message."""
-    status, data = conn.fetch(uid, "(RFC822)")
-    if status != "OK" or not data:
+def fetch_headers(conn: imaplib.IMAP4_SSL, uid: bytes) -> Optional[email_lib.message.Message]:
+    """
+    Stage 1 — fetch headers ONLY (From, Subject, To, CC, Message-ID).
+    Uses BODY.PEEK so the \Seen flag is NOT set — we control that ourselves.
+    This is a tiny fraction of the full message size, making bulk rejection
+    extremely fast without downloading attachments or body content.
+    """
+    status, data = conn.fetch(uid, "(BODY.PEEK[HEADER])")
+    if status != "OK" or not data or not data[0]:
         return None
     raw = data[0][1]
     return email_lib.message_from_bytes(raw)
+
+
+def fetch_body(conn: imaplib.IMAP4_SSL, uid: bytes) -> str:
+    """
+    Stage 2 — fetch plain-text body ONLY, called after filter ACCEPTS.
+    Downloads text/plain part only — skips HTML parts and attachments.
+    Uses BODY.PEEK[1] which fetches the first body part without setting \Seen.
+    Falls back to BODY.PEEK[TEXT] for simple non-multipart messages.
+    """
+    # Try multipart first part (plain text in most emails)
+    for section in ["BODY.PEEK[1]", "BODY.PEEK[TEXT]"]:
+        status, data = conn.fetch(uid, f"({section})")
+        if status == "OK" and data and data[0] and isinstance(data[0], tuple):
+            raw = data[0][1]
+            if raw:
+                try:
+                    return raw.decode("utf-8", errors="replace")
+                except Exception:
+                    return ""
+    return ""
 
 
 def decode_header_value(raw: str) -> str:
@@ -200,10 +225,13 @@ def check_and_reply() -> None:
     """
     Main job executed by the scheduler.
       1. Connect IMAP
-      2. Fetch all UNSEEN messages
-      3. Run each through the full filter pipeline
-      4. Reply to accepted messages
-      5. Store + label
+      2. Search INBOX for UNSEEN message UIDs only (no content downloaded)
+      3. Close listing connection — reopen per-message to avoid idle timeout
+      4. Per message:
+           a. Fetch headers only  → run filter (most emails rejected here)
+           b. If accepted, fetch body → re-run filter with full context
+           c. Generate AI reply → send → store → label
+      5. Mark each message \Seen regardless of outcome
     """
     cfg = get_config()
     logger.info("🔄  Starting email check …")
@@ -264,33 +292,58 @@ def _process_uid(
     ai:      AIEngine,
     uid:     bytes,
 ) -> None:
-    """Process a single IMAP message UID through the full pipeline."""
-    msg = fetch_message(conn, uid)
-    if not msg:
-        logger.warning("Could not fetch message UID=%s", uid)
+    """
+    Two-stage fetch pipeline for a single IMAP message UID.
+
+    Stage 1 — headers only (tiny, fast):
+        Fetch From / Subject / To / CC / Message-ID without downloading
+        the body or any attachments. Run the full filter on headers alone.
+        Most emails are rejected here (no-reply, bulk signals, wrong domain)
+        without ever touching the message body — saves significant bandwidth
+        and time on large mailboxes.
+
+    Stage 2 — body fetch (only on ACCEPT):
+        Download just the plain-text body part for the AI prompt snippet.
+        Skips HTML parts and attachments entirely.
+    """
+    # ── Stage 1: headers only ─────────────────────────────────────────────────
+    headers_msg = fetch_headers(conn, uid)
+    if not headers_msg:
+        logger.warning("Could not fetch headers for UID=%s", uid)
         return
 
-    # ── Parse headers ─────────────────────────────────────────────────────────
-    sender     = decode_header_value(msg.get("From", ""))
-    subject    = decode_header_value(msg.get("Subject", "(no subject)"))
-    to_field   = decode_header_value(msg.get("To", ""))
-    cc_field   = decode_header_value(msg.get("Cc", ""))
-    message_id = msg.get("Message-ID", "")
-    body_text  = extract_body(msg)
+    sender     = decode_header_value(headers_msg.get("From", ""))
+    subject    = decode_header_value(headers_msg.get("Subject", "(no subject)"))
+    to_field   = decode_header_value(headers_msg.get("To", ""))
+    cc_field   = decode_header_value(headers_msg.get("Cc", ""))
+    message_id = headers_msg.get("Message-ID", "")
 
     logger.info("📩  Processing | From: %s | Subject: %s", sender, subject)
 
+    # Run filter with empty body — all header-level checks run fine without it.
+    # Body is only needed for keyword matching, which we fetch below if needed.
     email_data = {
         "sender":     sender,
         "subject":    subject,
-        "body_text":  body_text,
+        "body_text":  "",          # empty at stage 1
         "to_field":   to_field,
         "cc_field":   cc_field,
         "message_id": message_id,
     }
 
-    # ── Smart filter ──────────────────────────────────────────────────────────
     result = engine.evaluate(email_data)
+
+    # If rejected on headers alone — done, no body download needed
+    if not result:
+        logger.info("🔍  Filter verdict: REJECT | reason: %s", result.reason)
+        return
+
+    # ── Stage 2: body fetch (ACCEPT path only) ────────────────────────────────
+    # Re-run filter with body so keyword matching has full context.
+    body_text  = fetch_body(conn, uid)
+    email_data["body_text"] = body_text
+    result     = engine.evaluate(email_data)
+
     logger.info(
         "🔍  Filter verdict: %s | reason: %s",
         "ACCEPT" if result.accepted else "REJECT",
@@ -301,8 +354,8 @@ def _process_uid(
         return
 
     # ── Generate reply ────────────────────────────────────────────────────────
-    sender_name            = extract_sender_name(sender)
-    plain_text, html_body  = ai.generate(
+    sender_name           = extract_sender_name(sender)
+    plain_text, html_body = ai.generate(
         sender_name  = sender_name,
         subject      = subject,
         body_snippet = body_text[:400],
