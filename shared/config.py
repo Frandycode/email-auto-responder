@@ -50,7 +50,7 @@ def get_config() -> dict:
     """
     defaults = {
         "BUSINESS_HOURS":     [9, 17],     # 9 AM – 5 PM local time
-        "VACATION_MODE":      False,
+        "VACATION_MODE":      True,
         "AI_ENABLED":         True,
         "RECRUITER_MODE":     True,
         "CHECK_INTERVAL_MIN": 5,           # IMAP/SMTP scheduler only
@@ -86,6 +86,15 @@ RECRUITER_KEYWORDS: list[str] = [
     "we'd like to connect", "reaching out about",
     "open to new opportunities", "currently hiring",
     "great fit for", "your background",
+    "pepsico", "quiktrip",
+    
+    # ── shorter variants (for real humans) ──
+    "interview",        # catches "Follow up re: interview"
+    "hiring",
+    "position",
+    "role",
+    "opportunity",
+    "recruiter",
     "pepsico", "quiktrip",
 ]
 
